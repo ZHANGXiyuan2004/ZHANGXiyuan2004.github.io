@@ -153,7 +153,7 @@ export default function Portfolio() {
             <h1 id="hero-title"><SplittingText key={language} text={tr("张晰元", "Shine Yuan.")} type="chars" initial={{ opacity: 0, y: '55%', rotate: 3 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: .75, ease: entranceEase }} stagger={language === 'zh' ? .09 : .035} delay={100} disableAnimation={!!reduced} /></h1>
           </div>
           <Reveal className="portrait-block" delay={160}>
-            <div className="portrait-frame"><img src="/images/optimized/avatar/me-512.webp" srcSet="/images/optimized/avatar/me-256.webp 256w, /images/optimized/avatar/me-512.webp 512w" sizes="(max-width: 640px) 120px, 194px" alt="Shine Yuan 张晰元" width="768" height="589" decoding="async" fetchPriority="high" /></div>
+            <div className="portrait-frame"><img src="/images/optimized/avatar/me-512.webp" srcSet="/images/optimized/avatar/me-256.webp 256w, /images/optimized/avatar/me-512.webp 512w" sizes="(max-width: 350px) 112px, (max-width: 500px) 32vw, (max-width: 700px) 160px, (max-width: 900px) 155px, 194px" alt="Shine Yuan 张晰元" width="768" height="589" decoding="async" fetchPriority="high" /></div>
             <CityLocation language={language} />
           </Reveal>
         </div>

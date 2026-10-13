@@ -22,6 +22,7 @@
 - 中文姓名：张晰元
 - 英文姓名：Shine Yuan
 - 头像：images/optimized/avatar/me-512.webp（保留 256/512 响应式版本和彩色）
+- 手机首屏：姓名在左、头像在右并排居中，头像随屏宽在 112–160px 之间调整，城市轮换保留在头像下方；中英文与 320px 窄屏均保持双列。
 - 城市：杭州、北京、上海、成都、深圳、香港 / Hangzhou, Beijing, Shanghai, Chengdu, Shenzhen, Hong Kong。头像下用 Animate UI RotatingText 纵向轮换；减少动态效果时静态显示，后台标签页及离开视口时暂停。
 - 中文第一行：浙江大学[伊利诺伊大学厄巴纳香槟校区联合学院（ZJU‑UIUC Institute）](https://www.zju.edu.cn/)博士生。
 - 中文第二行：毕业于[电子科技大学](https://en.uestc.edu.cn/)，获校级最高荣誉「成电杰出学生」提名，并创立[电子科技大学交叉学科协会](https://uestc-ia.github.io/)。
