@@ -10,7 +10,7 @@
 |---|---|
 | Mem-Sonar | 根据 [OpenReview 原文](https://openreview.net/pdf?id=xtqWywawQ6)核对标题、届次与摘要，用户确认 ICLR 2027 已接收。匿名稿未列作者，暂不标注排序 |
 | BrainMATCH | 用户提供标题与摘要，确认 Nature Communications 在投、共同第一作者 |
-| Unified Few-Shot Neuroimaging | 用户确认 MICCAI 2026 已发表；脚注确认共同第一作者 |
+| Unified Few-Shot Neuroimaging | [MICCAI 2026 论文页](https://papers.miccai.org/miccai-2026/0018-Paper3573.html)列出署名和[开放获取全文](https://papers.miccai.org/miccai-2026/paper/3573_paper.pdf)，首页脚注确认共同第一作者 |
 
 展开简介概括对应摘要；BrainMATCH 依据用户提供的摘要概括方法与评估结论，不添加未提供的数值。中文标题为译名，英文标题保留原题。
 

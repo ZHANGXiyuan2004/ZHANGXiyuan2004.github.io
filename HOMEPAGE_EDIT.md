@@ -65,6 +65,7 @@
 - 英文：A Unified Few-Shot Framework for Multi-Atlas Neuroimaging Segmentation Leveraging Vision Foundation Models
 - 投稿/发表处：MICCAI 2026
 - 状态：已发表 / Published
+- 原文：[MICCAI 2026 开放获取 PDF](https://papers.miccai.org/miccai-2026/paper/3573_paper.pdf)
 - 中文补充：医学影像 · 共同第一作者
 - 英文补充：Medical AI · Co-first author
 

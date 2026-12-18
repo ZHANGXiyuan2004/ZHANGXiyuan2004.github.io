@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const memSonarPdf = 'https://openreview.net/pdf?id=xtqWywawQ6';
+const miccaiPdf = 'https://papers.miccai.org/miccai-2026/paper/3573_paper.pdf';
 
 for (const width of [1440, 640, 390, 320]) {
   for (const language of ['zh', 'en']) {
@@ -41,6 +42,11 @@ for (const width of [1440, 640, 390, 320]) {
       await expect(pdf).toHaveAttribute('href', memSonarPdf);
       await expect(pdf).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      const miccai = papers.filter({ hasText: 'MICCAI 2026' });
+      await miccai.getByRole('button').click();
+      const fullText = miccai.getByRole('link', { name: language === 'zh' ? '阅读原文（PDF）' : 'Read paper (PDF)' });
+      await expect(fullText).toBeVisible();
+      await expect(fullText).toHaveAttribute('href', miccaiPdf);
       await expect(page.locator('.partner-list a')).toHaveCount(0);
       await expect(page.locator('#community a')).toHaveCount(2);
       await expect(page.locator('.earlier-narrative')).toContainText('DFT');
@@ -102,12 +108,13 @@ test('reduced motion uses static counters and readable content', async ({ page }
   expect(errors).toEqual([]);
 });
 
-test('Chinese static content and both panels work without JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
+test('Chinese static content and both panels work without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:8765/');
+  await page.goto('/');
   await expect(page.locator('h1')).toHaveText('张晰元');
   await expect(page.locator('.research-entry').first().getByRole('link')).toHaveAttribute('href', memSonarPdf);
+  await expect(page.locator('.research-entry').filter({ hasText: 'MICCAI 2026' }).getByRole('link')).toHaveAttribute('href', miccaiPdf);
   await expect(page.locator('.section-reveal').first()).toHaveCSS('opacity', '1');
   await expect(page.locator('#panel-videos')).not.toHaveAttribute('inert');
   await expect(page.locator('#panel-videos a').first()).toBeVisible();

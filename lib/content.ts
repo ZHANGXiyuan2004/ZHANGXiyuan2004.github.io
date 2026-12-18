@@ -63,6 +63,7 @@ export const papers: Paper[] = [
     topicEn: 'Medical AI · Co-first author',
     authorship: '共同第一作者',
     authorshipEn: 'Co-first author',
+    pdf: 'https://papers.miccai.org/miccai-2026/paper/3573_paper.pdf',
     summary: '将视觉基础模型适配到三维多图谱脑影像分割。结合解剖先验自监督、线性 Transformer 匹配与轻量细化模块，在少量标注下进行跨图谱标签迁移，并通过冻结主干、微调细化模块适配新图谱。',
     summaryEn: 'Adapts vision foundation models to 3D multi-atlas brain segmentation. Anatomically informed self-supervision, linear Transformer matching and a lightweight refinement module support label transfer with few annotations. New atlases are accommodated by freezing the backbone and tuning the refinement module.',
   },
