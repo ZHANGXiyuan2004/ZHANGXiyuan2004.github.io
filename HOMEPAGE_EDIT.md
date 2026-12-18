@@ -1,6 +1,6 @@
 # 个人主页编辑稿 · Animate UI 双语版
 
-更新时间：2026-10-05。对应本次重做的新主页。旧版完整提取稿保留在 docs/HOMEPAGE_BASELINE.md。
+更新时间：2026-12-18。旧版完整提取稿保留在 docs/HOMEPAGE_BASELINE.md。
 
 ## 编辑方法
 
@@ -39,6 +39,16 @@
 - 标识：research
 - 仅文字列表，不展示图表、指标对比或方法配图。
 
+### mem-sonar
+
+- 中文：Mem-Sonar：基于交替强化学习的自组织与自导航记忆
+- 英文：Mem-Sonar: Self-Organizing and Self-Navigating Memory via Alternating Reinforcement Learning
+- 会议：ICLR 2027
+- 状态：已接收 / Accepted
+- 原文：[OpenReview PDF](https://openreview.net/pdf?id=xtqWywawQ6)
+- 中文详情：Mem-Sonar 让同一个大语言模型学习如何组织和检索长期记忆。模型先按语义路径把事实组织成一棵记忆树，回答问题时再沿路径查找证据。通过多轮交替强化学习，模型根据检索结果调整树的结构，再用更新后的记忆树训练检索策略。
+- 英文详情：Mem-Sonar trains a single language model to organize and retrieve long-term memories. The model groups facts into a tree using semantic paths, then follows those paths to find evidence for a question. Alternating reinforcement learning uses retrieval feedback to refine the tree and the updated tree to train the model’s navigation strategy.
+
 ### brainmatch
 
 - 中文：BrainMATCH：实现跨队列与扫描协议的高数据效率脑 MRI 图谱迁移
@@ -48,18 +58,6 @@
 - 作者：共同第一作者 / Co-first author
 - 中文详情：仅用少量带标注的参考脑 MRI，通过解剖表征学习、跨个体匹配与图谱特定解码，将新图谱迁移到目标扫描。在五个队列、八种图谱协议的少样本评估中优于配准传播和三维分割基线，并在未见中心保持泛化性能。
 - 英文详情：Transfers atlas definitions to new brain MRI scans from a few annotated references through anatomical representation learning, cross-subject matching and atlas-specific decoding. Outperforms registration-based label propagation and 3D segmentation baselines in few-shot evaluations across five cohorts and eight atlas protocols, with generalization to an unseen center.
-
-### ada-fave
-
-- 中文：Ada-Fave：用于序列推荐的自适应先验增强流式平均速度方法
-- 英文：Ada-Fave: Adaptive Prior Enhanced Flow-based Average Velocity for Sequential Recommendation
-- 投稿/发表处：IEEE TKDE
-- 状态：在投 / Under review
-- 中文补充：推荐系统
-- 英文补充：Recommendation
-
-- 中文详情：从用户交互序列构建自适应语义先验，以平均速度实现单步生成式推荐。结合分阶段双时间条件注入与 JVP 轨迹约束，减少从噪声出发的先验失配和多步求解冗余。
-- 英文详情：Constructs an adaptive semantic prior from interaction sequences for one-step generative recommendation using average velocity. Stage-aware dual-time conditioning and a JVP-based trajectory constraint address prior mismatch and redundant iterative generation.
 
 ### neuroimaging
 
@@ -80,7 +78,7 @@
 - Earlier work 正文使用完整内容宽度，不留右侧空列。
 - 不再展示早期论文列表、会议和状态，RSVG 从主页移除。
 - 论文行：顶部为会议/期刊与状态，右侧为作者排序；Animate UI Accordion 展开后显示研究简介，不提供复制标题按钮。
-- MICCAI、Ada-Fave、BrainMATCH 为共同第一作者。
+- Mem-Sonar 置顶，暂不标注作者排序，展开后提供原文链接。BrainMATCH 和 MICCAI 为共同第一作者。
 
 ## 3. 开源社区 / Open-source community
 

@@ -1,6 +1,6 @@
 # 内容依据（维护用）
 
-核对日期：2026-10-05。网页不展示来源备注或统计口径说明。
+论文更新于 2026-12-18。网页不展示来源备注或统计口径说明。
 
 ## 论文
 
@@ -8,8 +8,8 @@
 
 | 工作 | 状态与作者身份依据 |
 |---|---|
-| BrainMATCH | 用户提供标题与摘要，确认 Nature Communications 在投、共同第一作者；列表置顶 |
-| Ada-Fave | 文件名 TOIS.pdf，但封面与正文为 IEEE TKDE；共同贡献脚注确认共同第一作者 |
+| Mem-Sonar | 根据 [OpenReview 原文](https://openreview.net/pdf?id=xtqWywawQ6)核对标题、届次与摘要，用户确认 ICLR 2027 已接收。匿名稿未列作者，暂不标注排序 |
+| BrainMATCH | 用户提供标题与摘要，确认 Nature Communications 在投、共同第一作者 |
 | Unified Few-Shot Neuroimaging | 用户确认 MICCAI 2026 已发表；脚注确认共同第一作者 |
 
 展开简介概括对应摘要；BrainMATCH 依据用户提供的摘要概括方法与评估结论，不添加未提供的数值。中文标题为译名，英文标题保留原题。

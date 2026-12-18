@@ -20,8 +20,7 @@ const EntranceLanguage = createContext<Language>('zh');
 const entranceEase = [0.22, 1, 0.36, 1] as const;
 
 const cities = { zh: ['杭州', '北京', '上海', '成都', '深圳', '香港'], en: ['Hangzhou', 'Beijing', 'Shanghai', 'Chengdu', 'Shenzhen', 'Hong Kong'] };
-function CityLocation({ language }: { language: Language }) {
-  const reduced = useReducedMotion();
+function CityLocation({ language, reduced }: { language: Language; reduced: boolean }) {
   const [visible, setVisible] = useState(true);
   useEffect(() => {
     const update = () => setVisible(!document.hidden);
@@ -94,16 +93,48 @@ function ActionLink({ href, children, back, external = false }: { href: string; 
 function PaperEntry({ paper, language }: { paper: ReturnType<typeof getContent>['papers'][number]; language: Language }) {
   const tr = (zh: string, en: string) => language === 'zh' ? zh : en;
   const reduced = useReducedMotion();
-  if (!paper.summary) return <article className="research-entry"><div className="paper-trigger paper-static"><span className="paper-copy"><span className="paper-meta"><span className="venue">{paper.venue}</span><span className="status">{tr('在投', 'Under review')}</span></span><span className="paper-title">{paper.title}</span></span></div></article>;
-  return <AccordionItem value={paper.id} className="research-entry"><AccordionTrigger className="paper-trigger"><span className="paper-copy"><span className="paper-meta"><span className="venue">{paper.venue}</span><span className={`status ${paper.status === 'Published' ? 'is-published' : ''}`}>{paper.status === 'Published' ? tr('已发表', 'Published') : tr('在投', 'Under review')}</span></span><span className="paper-title">{paper.title}</span></span><span className="paper-status">{paper.authorship}</span></AccordionTrigger><AccordionContent transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 180, damping: 25 }}><div className="paper-details"><p>{paper.summary}</p></div></AccordionContent></AccordionItem>;
+  const statusZh = { 'Under review': '在投', Accepted: '已接收', Published: '已发表' };
+  const details = (
+    <div className="paper-details">
+      <p>{paper.summary}</p>
+      {paper.pdf && (
+        <External href={paper.pdf} className="text-link mt-3">
+          {tr('阅读原文（PDF）', 'Read paper (PDF)')} <ArrowUpRight size={14} aria-hidden="true" />
+        </External>
+      )}
+    </div>
+  );
+  return (
+    <AccordionItem value={paper.id} className="research-entry">
+      <AccordionTrigger className="paper-trigger">
+        <span className="paper-copy">
+          <span className="paper-meta">
+            <span className="venue">{paper.venue}</span>
+            <span className={paper.status === 'Under review' ? 'status' : 'status is-confirmed'}>
+              {tr(statusZh[paper.status], paper.status)}
+            </span>
+          </span>
+          <span className="paper-title">{paper.title}</span>
+        </span>
+        {paper.authorship && <span className="paper-status">{paper.authorship}</span>}
+      </AccordionTrigger>
+      <AccordionContent transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 180, damping: 25 }}>
+        {details}
+      </AccordionContent>
+      <noscript>{details}</noscript>
+    </AccordionItem>
+  );
 }
 
 export default function Portfolio() {
-  const reduced = useReducedMotion();
+  const prefersReducedMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  const reduced = mounted && !!prefersReducedMotion;
   const [language, setLanguage] = useState<Language>('zh');
   const tr = (zh: string, en: string) => language === 'zh' ? zh : en;
   const { profile, papers, products, videos, social, photos, community } = getContent(language);
   useEffect(() => {
+    setMounted(true);
     try { if (localStorage.getItem('portfolio-language') === 'en') setLanguage('en'); } catch {}
   }, []);
   useEffect(() => {
@@ -154,7 +185,7 @@ export default function Portfolio() {
           </div>
           <Reveal className="portrait-block" delay={160}>
             <div className="portrait-frame"><img src="/images/optimized/avatar/me-512.webp" srcSet="/images/optimized/avatar/me-256.webp 256w, /images/optimized/avatar/me-512.webp 512w" sizes="(max-width: 350px) 112px, (max-width: 500px) 32vw, (max-width: 700px) 160px, (max-width: 900px) 155px, 194px" alt="Shine Yuan 张晰元" width="768" height="589" decoding="async" fetchPriority="high" /></div>
-            <CityLocation language={language} />
+            <CityLocation language={language} reduced={reduced} />
           </Reveal>
         </div>
         <Reveal className="about-strip" delay={320}>

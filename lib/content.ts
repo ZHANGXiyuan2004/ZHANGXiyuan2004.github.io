@@ -12,10 +12,60 @@ export const navigation = [
   { id: 'beyond', label: 'Interests', zh: '兴趣爱好' },
   { id: 'contact', label: 'Contact', zh: '联系' },
 ];
-export const papers = [
-  { id: 'brainmatch', title: 'BrainMATCH：实现跨队列与扫描协议的高数据效率脑 MRI 图谱迁移', venue: 'Nature Communications', status: 'Under review', topic: '医学影像', authorship: '共同第一作者', authorshipEn: 'Co-first author', summary: '仅用少量带标注的参考脑 MRI，通过解剖表征学习、跨个体匹配与图谱特定解码，将新图谱迁移到目标扫描。在五个队列、八种图谱协议的少样本评估中优于配准传播和三维分割基线，并在未见中心保持泛化性能。', summaryEn: 'Transfers atlas definitions to new brain MRI scans from a few annotated references through anatomical representation learning, cross-subject matching and atlas-specific decoding. Outperforms registration-based label propagation and 3D segmentation baselines in few-shot evaluations across five cohorts and eight atlas protocols, with generalization to an unseen center.' },
-  { id: 'ada-fave', title: 'Ada-Fave：用于序列推荐的自适应先验增强流式平均速度方法', venue: 'IEEE TKDE', status: 'Submitted', topic: '推荐系统', authorship: '共同第一作者', authorshipEn: 'Co-first author', summary: '从用户交互序列构建自适应语义先验，以平均速度实现单步生成式推荐。结合分阶段双时间条件注入与 JVP 轨迹约束，减少从噪声出发的先验失配和多步求解冗余。', summaryEn: 'Constructs an adaptive semantic prior from interaction sequences for one-step generative recommendation using average velocity. Stage-aware dual-time conditioning and a JVP-based trajectory constraint address prior mismatch and redundant iterative generation.' },
-  { id: 'neuroimaging', title: '基于视觉基础模型的多图谱神经影像统一少样本分割框架', venue: 'MICCAI 2026', status: 'Published', topic: '医学影像', authorship: '共同第一作者', authorshipEn: 'Co-first author', summary: '将视觉基础模型适配到三维多图谱脑影像分割。结合解剖先验自监督、线性 Transformer 匹配与轻量细化模块，在少量标注下进行跨图谱标签迁移，并通过冻结主干、微调细化模块适配新图谱。', summaryEn: 'Adapts vision foundation models to 3D multi-atlas brain segmentation. Anatomically informed self-supervision, linear Transformer matching and a lightweight refinement module support label transfer with few annotations. New atlases are accommodated by freezing the backbone and tuning the refinement module.' },
+type Paper = {
+  id: string;
+  title: string;
+  titleEn: string;
+  venue: string;
+  status: 'Under review' | 'Accepted' | 'Published';
+  topic: string;
+  topicEn: string;
+  authorship?: string;
+  authorshipEn?: string;
+  summary: string;
+  summaryEn: string;
+  pdf?: string;
+};
+
+export const papers: Paper[] = [
+  {
+    id: 'mem-sonar',
+    title: 'Mem-Sonar：基于交替强化学习的自组织与自导航记忆',
+    titleEn: 'Mem-Sonar: Self-Organizing and Self-Navigating Memory via Alternating Reinforcement Learning',
+    venue: 'ICLR 2027',
+    status: 'Accepted',
+    topic: '智能体记忆',
+    topicEn: 'Agent memory',
+    pdf: 'https://openreview.net/pdf?id=xtqWywawQ6',
+    summary: 'Mem-Sonar 让同一个大语言模型学习如何组织和检索长期记忆。模型先按语义路径把事实组织成一棵记忆树，回答问题时再沿路径查找证据。通过多轮交替强化学习，模型根据检索结果调整树的结构，再用更新后的记忆树训练检索策略。',
+    summaryEn: 'Mem-Sonar trains a single language model to organize and retrieve long-term memories. The model groups facts into a tree using semantic paths, then follows those paths to find evidence for a question. Alternating reinforcement learning uses retrieval feedback to refine the tree and the updated tree to train the model’s navigation strategy.',
+  },
+  {
+    id: 'brainmatch',
+    title: 'BrainMATCH：实现跨队列与扫描协议的高数据效率脑 MRI 图谱迁移',
+    titleEn: 'BrainMATCH enables data-efficient transfer of brain MRI atlases across cohorts and protocols',
+    venue: 'Nature Communications',
+    status: 'Under review',
+    topic: '医学影像',
+    topicEn: 'Medical AI',
+    authorship: '共同第一作者',
+    authorshipEn: 'Co-first author',
+    summary: '仅用少量带标注的参考脑 MRI，通过解剖表征学习、跨个体匹配与图谱特定解码，将新图谱迁移到目标扫描。在五个队列、八种图谱协议的少样本评估中优于配准传播和三维分割基线，并在未见中心保持泛化性能。',
+    summaryEn: 'Transfers atlas definitions to new brain MRI scans from a few annotated references through anatomical representation learning, cross-subject matching and atlas-specific decoding. Outperforms registration-based label propagation and 3D segmentation baselines in few-shot evaluations across five cohorts and eight atlas protocols, with generalization to an unseen center.',
+  },
+  {
+    id: 'neuroimaging',
+    title: '基于视觉基础模型的多图谱神经影像统一少样本分割框架',
+    titleEn: 'A Unified Few-Shot Framework for Multi-Atlas Neuroimaging Segmentation Leveraging Vision Foundation Models',
+    venue: 'MICCAI 2026',
+    status: 'Published',
+    topic: '医学影像',
+    topicEn: 'Medical AI · Co-first author',
+    authorship: '共同第一作者',
+    authorshipEn: 'Co-first author',
+    summary: '将视觉基础模型适配到三维多图谱脑影像分割。结合解剖先验自监督、线性 Transformer 匹配与轻量细化模块，在少量标注下进行跨图谱标签迁移，并通过冻结主干、微调细化模块适配新图谱。',
+    summaryEn: 'Adapts vision foundation models to 3D multi-atlas brain segmentation. Anatomically informed self-supervision, linear Transformer matching and a lightweight refinement module support label transfer with few annotations. New atlases are accommodated by freezing the backbone and tuning the refinement module.',
+  },
 ];
 export const products = [
   { id: 'ask-why', name: 'Ask Why', category: '智能体技能', description: '让 Agent 先问对问题，再执行。把不确定性转化为聚焦的决策问题，留下可追溯的思考与规划路径。支持 Cursor、Claude Code、Codex 等工具。', repo: 'https://github.com/maxkura/Ask_Why', stars: 119, forks: 9, video: 'https://b23.tv/7KZexrM', promotion: '已发布功能演示与工作流教程', number: '01' },
@@ -54,11 +104,6 @@ export const community = {
 export type Language = 'zh' | 'en';
 export function getContent(language: Language) {
   if (language === 'zh') return { profile, papers, products, videos, social, photos, community };
-  const englishPapers = [
-    ['BrainMATCH enables data-efficient transfer of brain MRI atlases across cohorts and protocols', 'Medical AI'],
-    ['Ada-Fave: Adaptive Prior Enhanced Flow-based Average Velocity for Sequential Recommendation', 'Recommendation'],
-    ['A Unified Few-Shot Framework for Multi-Atlas Neuroimaging Segmentation Leveraging Vision Foundation Models', 'Medical AI · Co-first author'],
-  ];
   const englishProducts = [
     { category: 'Agent skill', description: 'A decision-making skill that turns uncertainty into focused questions and traceable plans. Supports Cursor, Claude Code, Codex and other AI coding tools.', promotion: 'Feature demo and workflow tutorial published' },
     { category: 'Knowledge workspace', description: 'A personal AI workspace for research, reviewing fundamentals, mock interviews and reusable Agent Skills.', promotion: 'Setup guide and product walkthrough published' },
@@ -73,7 +118,7 @@ export function getContent(language: Language) {
   const places = ['Dunhuang', 'Chongqing', 'Xiamen', 'Chongqing', 'Beijing', 'Chongqing', 'Beijing', 'Taiyuan', 'Chongqing'];
   return {
     profile: { ...profile, description: 'Ph.D. student at ZJU‑UIUC Institute, Zhejiang University. Graduated from UESTC — nominee for the Outstanding Student Award (university-wide top honor). Founded the UESTC Interdisciplinary Association.' },
-    papers: papers.map((paper, i) => ({ ...paper, title: englishPapers[i][0], topic: englishPapers[i][1], authorship: paper.authorshipEn, summary: paper.summaryEn })),
+    papers: papers.map(paper => ({ ...paper, title: paper.titleEn, topic: paper.topicEn, authorship: paper.authorshipEn, summary: paper.summaryEn })),
     products: products.map((product, i) => ({ ...product, ...englishProducts[i] })),
     videos: videos.map((video, i) => ({ ...video, title: englishVideos[i][0], category: englishVideos[i][1] })),
     social: social.map((entry, i) => ({ ...entry, name: ['GitHub', 'Bilibili', 'Xiaohongshu', 'Douyin'][i] })),
